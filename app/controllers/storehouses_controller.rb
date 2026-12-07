@@ -20,7 +20,7 @@ class StorehousesController < ApplicationController
     if @storehouse.save
       redirect_to storehouses_path, notice: t('notice.create.storehouse')
     else
-      render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_content
     end
   end
 
@@ -28,7 +28,7 @@ class StorehousesController < ApplicationController
     if @storehouse.update(storehouse_params)
       redirect_to storehouses_path, notice: t('notice.update.storehouse')
     else
-      render :edit, status: :unprocessable_entity
+      render :edit, status: :unprocessable_content
     end
   end
 
@@ -42,7 +42,7 @@ class StorehousesController < ApplicationController
       redirect_to root_path
     else
       @pagy, @storehouses = pagy(Storehouse.where(product_id: params[:product_id]).order(updated_at: :desc), limit: 30)
-      @product = Product.find(params[:product_id])
+      @product = Product.find(params.expect(:product_id))
       count_product(params[:product_id])
     end
   rescue Pagy::OverflowError
@@ -63,7 +63,7 @@ class StorehousesController < ApplicationController
   end
 
   def set_storehouse
-    @storehouse = Storehouse.find(params[:id])
+    @storehouse = Storehouse.find(params.expect(:id))
   rescue ActiveRecord::RecordNotFound
     redirect_to root_path
   end

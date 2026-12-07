@@ -22,7 +22,7 @@ class CategoriesController < ApplicationController
     if @category.save
       redirect_to category_path(@category), notice: t('notice.create.category')
     else
-      render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_content
     end
   end
 
@@ -30,13 +30,13 @@ class CategoriesController < ApplicationController
     if @category.update(category_params)
       redirect_to category_path(@category), notice: t('notice.update.category')
     else
-      render :edit, status: :unprocessable_entity
+      render :edit, status: :unprocessable_content
     end
   end
 
   def destroy
     if @category.has_children?
-      redirect_to category_path(@category), alert: t('alert.destroy.category'), status: :unprocessable_entity
+      redirect_to category_path(@category), alert: t('alert.destroy.category'), status: :unprocessable_content
     else
       @category.destroy
       redirect_to categories_url, notice: t('notice.destroy.category')
@@ -54,7 +54,7 @@ class CategoriesController < ApplicationController
   private
 
   def set_category
-    @category = Category.find(params[:id])
+    @category = Category.find(params.expect(:id))
   rescue ActiveRecord::RecordNotFound
     redirect_to root_path
   end

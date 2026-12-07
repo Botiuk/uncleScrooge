@@ -15,7 +15,7 @@ class DeliveryAddressesController < ApplicationController
     if @delivery_address.save
       redirect_to user_profile_path, notice: t('notice.create.delivery_address')
     else
-      render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_content
     end
   end
 
@@ -23,7 +23,7 @@ class DeliveryAddressesController < ApplicationController
     if @delivery_address.update(delivery_address_params)
       redirect_to user_profile_path, notice: t('notice.update.delivery_address')
     else
-      render :edit, status: :unprocessable_entity
+      render :edit, status: :unprocessable_content
     end
   end
 
@@ -35,7 +35,7 @@ class DeliveryAddressesController < ApplicationController
   private
 
   def set_delivery_address
-    @delivery_address = DeliveryAddress.find(params[:id])
+    @delivery_address = DeliveryAddress.find(params.expect(:id))
   rescue ActiveRecord::RecordNotFound
     redirect_to user_profile_path
   end

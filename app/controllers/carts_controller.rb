@@ -73,7 +73,7 @@ class CartsController < ApplicationController
   end
 
   def set_storehouse
-    @storehouse = Storehouse.find(params[:id])
+    @storehouse = Storehouse.find(params.expect(:id))
   end
 
   def cart_total

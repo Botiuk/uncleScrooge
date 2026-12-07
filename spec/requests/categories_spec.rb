@@ -126,7 +126,7 @@ RSpec.describe 'Categories' do
       category_root = create(:category)
       create(:category, parent_id: category_root.id)
       delete category_path(category_root)
-      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response).to have_http_status(:unprocessable_content)
       expect(flash[:alert]).to include I18n.t('alert.destroy.category')
     end
 

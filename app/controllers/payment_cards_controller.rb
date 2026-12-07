@@ -15,7 +15,7 @@ class PaymentCardsController < ApplicationController
     if @payment_card.save
       redirect_to user_profile_path, notice: t('notice.create.payment_card')
     else
-      render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_content
     end
   end
 
@@ -23,7 +23,7 @@ class PaymentCardsController < ApplicationController
     if @payment_card.update(payment_card_params)
       redirect_to user_profile_path, notice: t('notice.update.payment_card')
     else
-      render :edit, status: :unprocessable_entity
+      render :edit, status: :unprocessable_content
     end
   end
 
@@ -35,7 +35,7 @@ class PaymentCardsController < ApplicationController
   private
 
   def set_payment_card
-    @payment_card = PaymentCard.find(params[:id])
+    @payment_card = PaymentCard.find(params.expect(:id))
   rescue ActiveRecord::RecordNotFound
     redirect_to user_profile_path
   end

@@ -20,7 +20,7 @@ class SalesController < ApplicationController
     if @sale.save
       redirect_to sales_path, notice: t('notice.create.sale')
     else
-      render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_content
     end
   end
 
@@ -28,7 +28,7 @@ class SalesController < ApplicationController
     if @sale.update(sale_params)
       redirect_to sales_path, notice: t('notice.update.sale')
     else
-      render :edit, status: :unprocessable_entity
+      render :edit, status: :unprocessable_content
     end
   end
 
@@ -46,7 +46,7 @@ class SalesController < ApplicationController
   end
 
   def set_sale
-    @sale = Sale.find(params[:id])
+    @sale = Sale.find(params.expect(:id))
   rescue ActiveRecord::RecordNotFound
     redirect_to root_path
   end

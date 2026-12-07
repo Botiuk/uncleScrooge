@@ -28,7 +28,7 @@ class OrdersController < ApplicationController
       discount_system
       redirect_to order_path(@order), notice: t('notice.create.order')
     else
-      render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_content
     end
   end
 
@@ -37,7 +37,7 @@ class OrdersController < ApplicationController
       update_join_storehouses if @order.order_status == 'sended'
       redirect_to order_path(@order), notice: t('notice.update.order')
     else
-      render :edit, status: :unprocessable_entity
+      render :edit, status: :unprocessable_content
     end
   end
 
@@ -85,7 +85,7 @@ class OrdersController < ApplicationController
   end
 
   def set_order
-    @order = Order.find(params[:id])
+    @order = Order.find(params.expect(:id))
   rescue ActiveRecord::RecordNotFound
     redirect_to root_path
   end

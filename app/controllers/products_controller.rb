@@ -31,7 +31,7 @@ class ProductsController < ApplicationController
     if @product.save
       redirect_to product_path(@product), notice: t('notice.create.product')
     else
-      render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_content
     end
   end
 
@@ -42,7 +42,7 @@ class ProductsController < ApplicationController
 
       redirect_to product_path(@product), notice: t('notice.update.product')
     else
-      render :edit, status: :unprocessable_entity
+      render :edit, status: :unprocessable_content
     end
   end
 
@@ -50,7 +50,7 @@ class ProductsController < ApplicationController
     if params[:product_name].blank?
       redirect_to root_path, alert: t('alert.search.product')
     else
-      @pagy, @products = pagy(Product.where('lower(name) LIKE ?', "%#{params[:product_name].downcase}%")
+      @pagy, @products = pagy(Product.where('lower(name) LIKE ?', "%#{params.expect(:product_name).downcase}%")
                                      .order(:price), limit: 20)
       @search_param = params[:product_name]
       avaliable_products_hash
@@ -66,7 +66,7 @@ class ProductsController < ApplicationController
   end
 
   def set_product
-    @product = Product.find(params[:id])
+    @product = Product.find(params.expect(:id))
   rescue ActiveRecord::RecordNotFound
     redirect_to root_path
   end
