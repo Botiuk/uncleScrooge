@@ -1,3 +1,7 @@
+Rails/OutputSafety:
+  Exclude:
+    - 'app/helpers/categories_helper.rb'
+
 Layout/LineLength:
   Exclude:
     - 'config/initializers/devise.rb'
@@ -9,6 +13,7 @@ Metrics/MethodLength:
     - 'app/models/ability.rb'
     - 'app/controllers/carts_controller.rb'
     - 'app/controllers/categories_controller.rb'
+    - 'app/controllers/application_controller.rb'
 
 Metrics/AbcSize:
   Exclude:
@@ -20,6 +25,7 @@ Metrics/AbcSize:
     - 'app/models/ability.rb'
     - 'app/validators/payment_card_validator.rb'
     - 'app/controllers/orders_controller.rb'
+    - 'app/controllers/application_controller.rb'
 
 Metrics/BlockLength:
   Exclude:

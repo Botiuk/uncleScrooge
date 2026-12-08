@@ -3,11 +3,11 @@
 class ProductsController < ApplicationController
   skip_before_action :authenticate_user!, only: %i[show search]
   before_action :set_product, only: %i[edit update show]
-  before_action :categories_formhelper, only: %i[new create edit update]
+  before_action :ancestry_formhelper, only: %i[new create edit update]
   authorize_resource
 
   def index
-    @pagy, @products = pagy(Product.order(:price), limit: 30)
+    @pagy, @products = pagy(Product.includes(photos_attachments: :blob).order(:price), limit: 30)
     avaliable_products_hash
   rescue Pagy::OverflowError
     redirect_to products_path(page: 1)
@@ -61,12 +61,12 @@ class ProductsController < ApplicationController
 
   private
 
-  def categories_formhelper
-    @categories = Category.formhelper
+  def ancestry_formhelper
+    @categories = Category.arrange(order: :name)
   end
 
   def set_product
-    @product = Product.find(params.expect(:id))
+    @product = Product.includes(photos_attachments: :blob).find(params.expect(:id))
   rescue ActiveRecord::RecordNotFound
     redirect_to root_path
   end

@@ -115,18 +115,34 @@ RSpec.describe 'Categories' do
       expect(flash[:notice]).to include(I18n.t('notice.update.category'))
     end
 
-    it 'can DELETE destroy, category has not childrens' do
+    it 'can DELETE destroy, category has not childrens, has parent' do
+      cat_parent = create(:category)
+      category = create(:category, parent_id: cat_parent.id)
+      delete category_path(category)
+      expect(response).to redirect_to(category_url(cat_parent))
+      expect(flash[:notice]).to include(I18n.t('notice.destroy.category'))
+    end
+
+    it 'can DELETE destroy, category has not childrens, has hot parent' do
       category = create(:category)
       delete category_path(category)
       expect(response).to redirect_to(categories_url)
       expect(flash[:notice]).to include(I18n.t('notice.destroy.category'))
     end
 
+    it 'cannot DELETE destroy, category has not childrens, has products' do
+      category = create(:category)
+      create(:product, category_id: category.id)
+      delete category_path(category)
+      expect(response).to redirect_to(shop_url(id: category.id))
+      expect(flash[:alert]).to include(I18n.t('alert.destroy.category_with_products'))
+    end
+
     it 'cannot DELETE destroy category with childrens' do
       category_root = create(:category)
       create(:category, parent_id: category_root.id)
       delete category_path(category_root)
-      expect(response).to have_http_status(:unprocessable_content)
+      expect(response).to redirect_to(category_url(category_root))
       expect(flash[:alert]).to include I18n.t('alert.destroy.category')
     end
 

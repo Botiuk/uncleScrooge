@@ -6,10 +6,12 @@ class CategoriesController < ApplicationController
   authorize_resource
 
   def index
-    @categories = Category.where(ancestry: nil).order(:name)
+    @categories = Category.includes(avatar_attachment: :blob).where(ancestry: nil).order(:name)
   end
 
-  def show; end
+  def show
+    @categories = @category.children.with_attached_avatar
+  end
 
   def new
     @category = Category.new(parent_id: params[:parent_id])
@@ -35,18 +37,28 @@ class CategoriesController < ApplicationController
   end
 
   def destroy
+    @products = Product.where(category_id: @category.id).ids
+    parent = @category.parent
     if @category.has_children?
-      redirect_to category_path(@category), alert: t('alert.destroy.category'), status: :unprocessable_content
+      redirect_to category_path(@category), alert: t('alert.destroy.category')
+    elsif @products.present?
+      redirect_to shop_path(id: @category.id), alert: t('alert.destroy.category_with_products')
     else
       @category.destroy
-      redirect_to categories_url, notice: t('notice.destroy.category')
+      if parent.present?
+        redirect_to category_path(parent), notice: t('notice.destroy.category')
+      else
+        redirect_to categories_path, notice: t('notice.destroy.category')
+      end
     end
   end
 
   def shop
-    @pagy, @products = pagy(Product.where(category_id: @category.descendant_ids)
-                                   .or(Product.where(category_id: @category.id)).order(:price), limit: 20)
+    @pagy, @products = pagy(Product.includes(photos_attachments: :blob).where(category_id: @category.descendant_ids)
+                                   .or(Product.includes(photos_attachments: :blob).where(category_id: @category.id))
+                                              .order(:price), limit: 20)
     avaliable_products_hash
+    @left_bar_categories = @category.root.subtree.arrange(order: :name)
   rescue Pagy::OverflowError
     redirect_to root_path
   end

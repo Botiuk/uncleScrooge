@@ -16,12 +16,14 @@
         <% end %>
     </div>
 
-<% if @category.has_children? %>
+<% if @categories.present? %>
     <div class="grid grid-cols-2 lg:grid-cols-5 md:grid-cols-3 gap-3">
-        <% @category.children.each do |category_children| %>
+        <% @categories.each do |category_children| %>
             <%= render 'categories/category', category: category_children %>
         <% end %>
     </div>
+<% else %>
+    <%= t('.childrens_empty') %>
 <% end %>
 
 <% if @category.description.present? %>

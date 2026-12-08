@@ -7,9 +7,9 @@ class MainController < ApplicationController
   def index
     last_product_ids = Storehouse.where(operation_type: 'input', updated_at: (Time.zone.today - 1.week)..)
                                  .order(updated_at: :desc).pluck(:product_id)
-    @products = Product.where(id: last_product_ids.uniq)
+    @products = Product.includes(photos_attachments: :blob).where(id: last_product_ids.uniq)
     avaliable_products_hash
-    @sale_products = Product.where(id: @sales.keys)
+    @sale_products = Product.includes(photos_attachments: :blob).where(id: @sales.keys)
   end
 
   def contacts; end

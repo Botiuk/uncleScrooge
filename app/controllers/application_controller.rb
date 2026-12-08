@@ -32,12 +32,16 @@ class ApplicationController < ActionController::Base
   end
 
   def avaliable_products_hash
-    @avaliable_products = []
-    @products.each do |product|
-      product_avaliable = Storehouse.count_avaliable_product(product.id)
-      @avaliable_products << [product.id, product_avaliable] if product_avaliable.positive?
+    @avaliable_products = {}
+    input = Storehouse.where(operation_type: 'input').group(:product_id).sum(:quantity)
+    output = Storehouse.where(operation_type: %w[cart paided sended]).group(:product_id).sum(:quantity)
+    input.each_pair do |key, value|
+      if output[key].present?
+        @avaliable_products[key] = value - output[key] if (value - output[key]).positive?
+      else
+        @avaliable_products[key] = value
+      end
     end
-    @avaliable_products = @avaliable_products.to_h
     @sales = Sale.where(start_date: ..Time.zone.today, end_date: Time.zone.today..)
                  .pluck(:product_id, :percentage).to_h
   end

@@ -49,7 +49,7 @@ class OrdersController < ApplicationController
   end
 
   def order_details
-    @pagy, @order_items = pagy(OrderItem.includes(:storehouse).where(order_id: @order.id), limit: 30)
+    @pagy, @order_items = pagy(OrderItem.includes(:storehouse, :product).where(order_id: @order.id), limit: 30)
     @delivery_address = @order.delivery_address_order.delivery_address if @order.delivery_address_order.present?
   rescue Pagy::OverflowError
     redirect_to @order

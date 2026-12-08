@@ -23,33 +23,6 @@
     </div>
 </div>
 
-<div class="grid grid-cols-1 mb-3">
-    <div class="text-start text-lg font-semibold leading-none">
-        <%= t('.my_orders') %>
-    </div>
-</div>
-
-<% if @orders.present? %>
-    <div class="grid auto-cols-[24rem] grid-flow-col overflow-x-auto gap-3 mb-3">
-        <% @orders.each do |order| %>
-            <%= link_to order do %>
-                <div class="block rounded-lg bg-white shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07),0_10px_20px_-2px_rgba(0,0,0,0.04)] mb-3">
-                    <div class="p-4">
-                        <%= t('.order_number') %> <%= order.id %><br>
-                        <%= t('.order_date') %> <%= I18n.l(order.created_at, format: :long_reverse) %><br>
-                        <%= t('.order_price') %> <%= number_to_currency(order.order_price) %><br>
-                        <%= t('.order_status') %> <%= Order.human_enum_name(:order_status, order.order_status) %><br>
-                    </div>
-                </div>
-            <% end %>
-        <% end %>
-    </div>
-<% else %>
-    <div class="mb-3">
-        <%= t('.orders_empty') %>
-    </div>
-<% end %>
-
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
     <div class="text-start text-lg font-semibold leading-none">
         <%= t('.my_delivery_adress') %>
@@ -89,5 +62,32 @@
 <% else %>
     <div class="mb-3">
         <%= t('.payment_cards_empty') %>
+    </div>
+<% end %>
+
+<div class="grid grid-cols-1 mb-3">
+    <div class="text-start text-lg font-semibold leading-none">
+        <%= t('.my_orders') %>
+    </div>
+</div>
+
+<% if @orders.present? %>
+    <div class="grid auto-cols-[24rem] grid-flow-col overflow-x-auto gap-3 mb-3">
+        <% @orders.each do |order| %>
+            <%= link_to order do %>
+                <div class="block rounded-lg bg-white shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07),0_10px_20px_-2px_rgba(0,0,0,0.04)] mb-3">
+                    <div class="p-4">
+                        <%= t('.order_number') %> <%= order.id %><br>
+                        <%= t('.order_date') %> <%= I18n.l(order.created_at, format: :long_reverse) %><br>
+                        <%= t('.order_price') %> <%= number_to_currency(order.order_price) %><br>
+                        <%= t('.order_status') %> <%= Order.human_enum_name(:order_status, order.order_status) %><br>
+                    </div>
+                </div>
+            <% end %>
+        <% end %>
+    </div>
+<% else %>
+    <div class="mb-3">
+        <%= t('.orders_empty') %>
     </div>
 <% end %>

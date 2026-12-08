@@ -7,11 +7,9 @@
 
             <div class="p-4">
                 <div class="text-xl text-center font-medium leading-tight">
-                    <%= category.name %> 
-                    <% if category.has_children? %>
-                        (<%= category.children.count %>)
-                    <% end %>
+                    <%= category.name %>
                 </div>
+                
             </div>
 
             <div class="grid grid-cols-1" data-turbo="true">
@@ -20,9 +18,7 @@
                         <%= link_to t('button.edit'), edit_category_path(category), class: "cursor-pointer bg-gray-300 hover:bg-gray-400 px-3 py-1 font-medium hover:text-gray-800 rounded-full shadow" %>
                     <% end %>                    
                     <% if can? :destroy, Category %>
-                        <% unless category.has_children? %>
-                            <%= button_to t('button.delete'), category, method: :delete, data: { turbo_confirm: t('button.delete_confirm') }, class: "cursor-pointer bg-gray-300 hover:bg-gray-400 px-3 py-1 font-medium hover:text-gray-800 rounded-full shadow", form: {style: 'display:inline-block;'} %>
-                        <% end %>
+                        <%= button_to t('button.delete'), category, method: :delete, data: { turbo_confirm: t('button.delete_confirm') }, class: "cursor-pointer bg-gray-300 hover:bg-gray-400 px-3 py-1 font-medium hover:text-gray-800 rounded-full shadow", form: {style: 'display:inline-block;'} %>
                     <% end %>
                 </div>
             </div>
