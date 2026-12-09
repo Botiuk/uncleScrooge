@@ -73,25 +73,25 @@ RSpec.describe 'Carts' do
     end
 
     it 'can POST minus_one_item when product in cart many item' do
-      storehouse = create(:storehouse, quantity: 5, operation_type: 'cart')
+      storehouse = create(:storehouse, quantity: -5, operation_type: 'cart')
       create(:cart_storehouse, cart_id: cart.id, storehouse_id: storehouse.id)
       post minus_one_item_path, params: { id: storehouse.id }
       expect(response).to be_redirect
-      expect(storehouse.reload.quantity).to eq(4)
+      expect(storehouse.reload.quantity).to eq(-4)
     end
 
     it 'can POST plus_one_item when product in cart < product quantity' do
       storehouse_input = create(:storehouse, quantity: 5, operation_type: 'input')
-      storehouse = create(:storehouse, quantity: 4, operation_type: 'cart', product_id: storehouse_input.product_id)
+      storehouse = create(:storehouse, quantity: -4, operation_type: 'cart', product_id: storehouse_input.product_id)
       create(:cart_storehouse, cart_id: cart.id, storehouse_id: storehouse.id)
       post plus_one_item_path, params: { id: storehouse.id, product_id: storehouse.product_id }
       expect(response).to be_redirect
-      expect(storehouse.reload.quantity).to eq(5)
+      expect(storehouse.reload.quantity).to eq(-5)
     end
 
-    it 'can POST plus_one_item when product in cart >= product quantity' do
+    it 'cannot POST plus_one_item when product in cart >= product quantity' do
       storehouse_input = create(:storehouse, operation_type: 'input')
-      storehouse = create(:storehouse, quantity: storehouse_input.quantity, operation_type: 'cart',
+      storehouse = create(:storehouse, quantity: -storehouse_input.quantity, operation_type: 'cart',
                                        product_id: storehouse_input.product_id)
       create(:cart_storehouse, cart_id: cart.id, storehouse_id: storehouse.id)
       post plus_one_item_path, params: { id: storehouse.id, product_id: storehouse.product_id }

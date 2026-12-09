@@ -56,10 +56,10 @@ class StorehousesController < ApplicationController
   end
 
   def count_product(product_id)
-    @product_input = Storehouse.count_product_by_operation_type(product_id, 'input')
-    @product_cart = Storehouse.count_product_by_operation_type(product_id, 'cart')
-    @product_paided = Storehouse.count_product_by_operation_type(product_id, 'paided')
-    @product_sended = Storehouse.count_product_by_operation_type(product_id, 'sended')
+    @product_input = Storehouse.where(product_id: product_id, operation_type: 'input').sum(:quantity)
+    @product_cart = Storehouse.where(product_id: product_id, operation_type: 'cart').sum(:quantity).abs
+    @product_paided = Storehouse.where(product_id: product_id, operation_type: 'paided').sum(:quantity).abs
+    @product_sended = Storehouse.where(product_id: product_id, operation_type: 'sended').sum(:quantity).abs
   end
 
   def set_storehouse

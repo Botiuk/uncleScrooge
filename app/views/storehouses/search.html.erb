@@ -13,6 +13,7 @@
                 <th class="p-3"><%= t('.paided') %></th>
                 <th class="p-3"><%= t('.sended') %></th>
                 <th class="p-3"><%= t('.remainder') %></th>
+                <th class="p-3"><%= t('.avaliable') %></th>
             </tr>
             <tr class="odd:bg-gray-100 even:bg-white border text-center">
                 <td class="p-3"><%= @product_input %></td>
@@ -20,6 +21,7 @@
                 <td class="p-3"><%= @product_paided %></td>
                 <td class="p-3"><%= @product_sended %></td>
                 <td class="p-3"><%= @product_input - @product_sended %></td>
+                <td class="p-3"><%= @product_input - @product_cart - @product_paided - @product_sended %></td>
             </tr>
         </tbody>
     </table>

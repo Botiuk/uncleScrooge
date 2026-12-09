@@ -1,5 +1,5 @@
 <div id="<%= dom_id product %>">
-    <% if @avaliable_products.has_key?(product.id) %>
+    <% if @avaliable_ids.include?(product.id) %>
         <div class="block rounded-lg bg-white shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07),0_10px_20px_-2px_rgba(0,0,0,0.04)]">
     <% else %>
         <% if can? :manage, Product %>
@@ -39,8 +39,8 @@
                 <% if user_signed_in? %>
                     <div class="pb-2">
                         <div class="text-center leading-tight">
-                            <% if @avaliable_products.has_key?(product.id) %>
-                                <%= @avaliable_products.values_at(product.id).join %>
+                            <% if @avaliable_ids.include?(product.id) %>
+                                <%= @avaliable_products[product.id] %>
                             <% else %>
                             0
                             <% end %>

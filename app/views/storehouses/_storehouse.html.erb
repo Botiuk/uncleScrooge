@@ -3,7 +3,7 @@
         <%= link_to storehouse.product.name, storehouse.product %>
     </td>
     <td class="p-3">
-        <%= storehouse.quantity %>
+        <%= storehouse.quantity.abs %>
     </td>
     <td class="p-3">
         <%= Storehouse.human_enum_name(:operation_type, storehouse.operation_type) %>

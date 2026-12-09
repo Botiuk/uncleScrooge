@@ -34,14 +34,14 @@ RSpec.describe Storehouse do
       expect(storehouse).not_to be_valid
     end
 
-    it 'is not valid if quantity 0' do
+    it 'is valid if quantity 0' do
       storehouse = build(:storehouse, quantity: 0)
-      expect(storehouse).not_to be_valid
+      expect(storehouse).to be_valid
     end
 
-    it 'is not valid if quantity negative number' do
+    it 'is valid if quantity negative number' do
       storehouse = build(:storehouse, quantity: -1)
-      expect(storehouse).not_to be_valid
+      expect(storehouse).to be_valid
     end
   end
 end

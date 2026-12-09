@@ -7,7 +7,7 @@ class OrdersController < ApplicationController
   authorize_resource
 
   def index
-    @pagy, @orders = pagy(Order.order(created_at: :desc), limit: 30)
+    @pagy, @orders = pagy(Order.order(order_status: :asc, created_at: :desc), limit: 30)
   end
 
   def show; end

@@ -47,19 +47,19 @@ class CartsController < ApplicationController
   end
 
   def minus_one_item
-    if @storehouse.quantity == 1
+    if @storehouse.quantity.abs == 1
       remove_from_cart
     else
-      new_quantity = @storehouse.quantity - 1
-      @storehouse.update(quantity: new_quantity)
+      new_quantity = @storehouse.quantity.abs - 1
+      @storehouse.update(quantity: -new_quantity)
       redirect_to my_cart_path
     end
   end
 
   def plus_one_item
     if @product_avaliable.positive?
-      new_quantity = @storehouse.quantity + 1
-      @storehouse.update(quantity: new_quantity)
+      new_quantity = @storehouse.quantity.abs + 1
+      @storehouse.update(quantity: -new_quantity)
       redirect_to my_cart_path
     else
       redirect_to my_cart_path, alert: t('alert.update.plus_item_to_cart')
@@ -69,7 +69,7 @@ class CartsController < ApplicationController
   private
 
   def check_product_avaliable
-    @product_avaliable = Storehouse.count_avaliable_product(params[:product_id])
+    @product_avaliable = Storehouse.where(product_id: params[:product_id]).sum(:quantity)
   end
 
   def set_storehouse
@@ -83,23 +83,23 @@ class CartsController < ApplicationController
     @storehouses.each do |storehouse|
       if @sales.key?(storehouse.product_id)
         sale_discount = storehouse.product.price * @sales.values_at(storehouse.product_id).join.to_i * 0.01
-        @discount_price += storehouse.quantity * sale_discount
+        @discount_price += storehouse.quantity.abs * sale_discount
       else
-        @discount_price += storehouse.quantity * storehouse.product.price * @discount * 0.01
+        @discount_price += storehouse.quantity.abs * storehouse.product.price * @discount * 0.01
       end
-      @cart_price += storehouse.quantity * storehouse.product.price
-      @cart_items += storehouse.quantity
+      @cart_price += storehouse.quantity.abs * storehouse.product.price
+      @cart_items += storehouse.quantity.abs
     end
     @price = @cart_price - @discount_price
   end
 
   def add_new_or_update_exist_storehouse
     if @storehouse.present?
-      new_quantity = @storehouse.quantity + params[:quantity].to_i
-      @storehouse.update(quantity: new_quantity)
+      new_quantity = @storehouse.quantity.abs + params[:quantity].to_i
+      @storehouse.update(quantity: -new_quantity)
     else
       new_storehouse = Storehouse.create(product_id: @product.id,
-                                         operation_type: 'cart', quantity: params[:quantity])
+                                         operation_type: 'cart', quantity: params[:quantity].to_i * -1)
       CartStorehouse.create(cart_id: @cart.id, storehouse_id: new_storehouse.id)
     end
     @cart.update(expiration_time: 24.hours.from_now)

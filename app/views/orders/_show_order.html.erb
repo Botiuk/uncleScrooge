@@ -16,10 +16,10 @@
                         <%= number_to_currency(order_item.product_price) %>
                     </td>
                     <td class="p-3">
-                        <%= order_item.storehouse.quantity %>
+                        <%= order_item.storehouse.quantity.abs %>
                     </td>
                     <td class="p-3 text-nowrap">
-                        <%= number_to_currency(order_item.storehouse.quantity * order_item.product_price) %>
+                        <%= number_to_currency(order_item.storehouse.quantity.abs * order_item.product_price) %>
                     </td>
                 </tr>
             <% end %>

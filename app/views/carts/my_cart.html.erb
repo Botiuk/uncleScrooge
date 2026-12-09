@@ -48,7 +48,7 @@
                                         </svg>
                                     <% end %>
                                 <% end %>
-                                <span class="mx-2"><%= storehouse.quantity %></span>
+                                <span class="mx-2"><%= storehouse.quantity.abs %></span>
                                 <%= form_with(url: plus_one_item_path) do |form| %>
                                     <%= form.hidden_field :id, value: storehouse.id %>
                                     <%= form.hidden_field :product_id, value: storehouse.product_id %>
@@ -61,13 +61,13 @@
                             </div>
                         </td>
                         <td class="p-3 text-nowrap">
-                            <%= number_to_currency(storehouse.quantity * storehouse.product.price) %>
+                            <%= number_to_currency(storehouse.quantity.abs * storehouse.product.price) %>
                         </td>
                         <td class="p-3 text-nowrap">
                             <% if @sales.key?(storehouse.product_id) %>
-                                -<%= number_to_currency(storehouse.quantity * storehouse.product.price * @sales.values_at(storehouse.product_id).join.to_i * 0.01) %>
+                                -<%= number_to_currency(storehouse.quantity.abs * storehouse.product.price * @sales.values_at(storehouse.product_id).join.to_i * 0.01) %>
                             <% else %>
-                                -<%= number_to_currency(storehouse.quantity * storehouse.product.price * @discount * 0.01) %>
+                                -<%= number_to_currency(storehouse.quantity.abs * storehouse.product.price * @discount * 0.01) %>
                             <% end %>
                         </td>
                         <td class="p-3">
