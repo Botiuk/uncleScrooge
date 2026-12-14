@@ -75,7 +75,7 @@ group :development, :test do
   gem 'faker', '3.8.0'
 
   # N+1 auto-detection for Rails with zero false positives / false negatives
-  gem 'pg_query', '6.2.5'
+  gem 'pg_query', '18.1.0'
   gem 'prosopite', '2.5.0'
 end
 
