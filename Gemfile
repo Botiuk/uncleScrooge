@@ -31,7 +31,7 @@ gem 'solid_cache', '1.0.10'
 gem 'solid_queue', '1.7.2'
 
 # Reduces boot times through caching; required in config/boot.rb
-gem 'bootsnap', '1.26.2', require: false
+gem 'bootsnap', '1.27.0', require: false
 
 # Deploy this application anywhere as a Docker container [https://kamal-deploy.org]
 gem 'kamal', '2.12.0', require: false
