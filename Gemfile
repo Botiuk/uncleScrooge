@@ -76,7 +76,7 @@ group :development, :test do
 
   # N+1 auto-detection for Rails with zero false positives / false negatives
   gem 'pg_query', '6.2.5'
-  gem 'prosopite', '2.5.0'
+  gem 'prosopite', '2.6.1'
 end
 
 group :development do
