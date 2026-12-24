@@ -58,7 +58,7 @@ gem 'cancancan', '3.7.1'
 gem 'ancestry', '5.1.0'
 
 # Agnostic pagination in plain ruby
-gem 'pagy', '43.8.9'
+gem 'pagy', '43.8.11'
 
 # Operational controls for Active Job
 gem 'mission_control-jobs', '1.3.1'
